@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Signup</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+    font-family:Arial;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:#1e3a8a;
+}
+.box{
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    width:300px;
+}
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+}
+button{
+    width:100%;
+    padding:10px;
+    background:#1e3a8a;
+    color:white;
+    border:none;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2>Signup</h2>
+<input type="text" id="newUser" placeholder="Username">
+<input type="password" id="newPass" placeholder="Password">
+<button onclick="signup()">Create Account</button>
+<p id="msg"></p>
+<p>Already have account? <a href="login.html">Login</a></p>
+</div>
+
+<script>
+function signup(){
+    let user=document.getElementById("newUser").value;
+    let pass=document.getElementById("newPass").value;
+
+    if(user && pass){
+        let users=JSON.parse(localStorage.getItem("users")) || [];
+        users.push({username:user,password:pass,purchased:false});
+        localStorage.setItem("users",JSON.stringify(users));
+        document.getElementById("msg").innerHTML="Account created! Go to login.";
+    }
+}
+</script>
+
+</body>
+</html>
